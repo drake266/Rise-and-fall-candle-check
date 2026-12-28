@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deriv Trading Bot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Deriv Trading Bot</h1>
+        <p>Automated Rise & Fall Trading</p>
+      </div>
+      <span id="connectionStatus" class="status disconnected">
+        Disconnected
+      </span>
+    </header>
+
+    <section class="card">
+      <h2>Account Connection</h2>
+
+      <label for="accountSelect">Account</label>
+      <select id="accountSelect">
+        <option value="">Loading accounts...</option>
+      </select>
+
+      <div class="balance-box">
+        <span>Account Balance</span>
+        <strong id="balance">--</strong>
+      </div>
+
+      <button id="connectBtn" class="primary">Connect Account</button>
+    </section>
+
+    <section class="card">
+      <h2>Market Settings</h2>
+
+      <label for="symbol">Volatility Index</label>
+      <select id="symbol">
+        <option value="R_10">Volatility 10</option>
+        <option value="R_25">Volatility 25</option>
+        <option value="R_50">Volatility 50</option>
+        <option value="R_75">Volatility 75</option>
+        <option value="R_100">Volatility 100</option>
+        <option value="1HZ10V">Volatility 10 (1s)</option>
+        <option value="1HZ25V">Volatility 25 (1s)</option>
+        <option value="1HZ50V">Volatility 50 (1s)</option>
+        <option value="1HZ75V">Volatility 75 (1s)</option>
+        <option value="1HZ100V">Volatility 100 (1s)</option>
+      </select>
+
+      <div class="market-info">
+        <div>
+          <span>Live Price</span>
+          <strong id="livePrice">Waiting...</strong>
+        </div>
+        <div>
+          <span>Candle Direction</span>
+          <strong id="candleDirection">Waiting...</strong>
+        </div>
+      </div>
+
+      <div class="market-info">
+        <div>
+          <span>Last Digit</span>
+          <strong id="lastDigit">--</strong>
+        </div>
+        <div>
+          <span>Tick Movement</span>
+          <strong id="movement">Waiting...</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Trading Settings</h2>
+
+      <label for="initialStake">Initial Stake ($)</label>
+      <input id="initialStake" type="number" min="0.35" step="0.01" value="0.35">
+
+      <label for="multiplier">Martingale Multiplier</label>
+      <input id="multiplier" type="number" min="1" step="0.1" value="2">
+
+      <label for="takeProfit">Take Profit ($)</label>
+      <input id="takeProfit" type="number" min="0" step="0.01" value="5">
+
+      <div class="market-info">
+        <div>
+          <span>Current Stake</span>
+          <strong id="currentStake">$0.35</strong>
+        </div>
+        <div>
+          <span>Martingale Level</span>
+          <strong id="martingaleLevel">0</strong>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="runBtn" class="primary" disabled>Run Bot</button>
+        <button id="stopBtn" class="danger" disabled>Stop Bot</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Trading Statistics</h2>
+      <div class="stats-grid">
+        <div><span>Trades</span><strong id="totalTrades">0</strong></div>
+        <div><span>Predicted Wins</span><strong id="wins">0</strong></div>
+        <div><span>Predicted Losses</span><strong id="losses">0</strong></div>
+        <div><span>Actual Profit</span><strong id="profit">$0.00</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Activity</h2>
+      <div id="activityLog" class="activity-log">
+        Waiting for connection...
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
